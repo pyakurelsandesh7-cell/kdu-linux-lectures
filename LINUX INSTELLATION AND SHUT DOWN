@@ -1,0 +1,258 @@
+# Lecture 2: Linux Installation & Shutdown
+sudo systemctl status ssh
+sudo apt update
+sudo apt install -y openssh-server
+apt list --upgradable
+
+# Shutdown and reboot commands (run carefully)
+# shutdown
+# shutdown +15
+# shutdown now
+# shutdown -c
+# reboot
+# halt
+# poweroff
+```[cite: 2, 72, 73, 74]
+
+### 2. `lecture3_system_apt.sh`
+```bash
+# Lecture 3: Linux System & Package Management
+pwd
+cd /etc
+ls -la
+sudo apt update
+sudo apt install vim
+```[cite: 165, 172, 173]
+
+### 3. `lecture4_kernel_modules.sh`
+```bash
+# Lecture 4: Linux Kernel & Directory Hierarchy
+uname -r
+uname -a
+uname -o
+uname -v
+uname --help
+hostnamectl
+
+ls /usr/src
+ls /boot
+ls -l /boot
+
+lsmod
+lsmod | wc -l
+lsmod | grep soundcore
+# insmod <kernel_module>
+# rmmod <kernel_module>
+# modprobe -r <kernel_module>
+```[cite: 116, 117, 118, 119, 120, 124, 125, 146, 147]
+
+### 4. `lecture5_basic_commands.sh`
+```bash
+# Lecture 5: Basic Linux Commands & Utilities
+pwd
+ls
+cd dir_name
+cd
+cd ..
+clear
+who
+# write user_name
+# wall
+
+mkdir kdu
+mkdir -p /home/khadak/kdu/kdu_linux/lecture
+mkdir -m 700 kdu_linux
+mkdir dir1 dir2 dir3 dir4
+sudo apt-get install tree
+tree /home/khadak/kduglobal/
+tree -a
+tree -d
+tree -f
+tree -D
+
+rmdir lecture/
+rm -d dir_name
+rm -r dir1 dir2 dir3
+rm -rf dir_name
+rm -i file_name
+unlink test.txt
+rm test.txt kdu3.txt
+
+cat > 1.txt
+cat 1.txt 2.txt > 12.txt
+cat 1.txt
+cat 12.txt > 3.txt
+cat file1.txt >> file2.txt
+echo "testing echo" > test.txt
+touch test1.txt test.odt
+more file_name
+head file_name
+tail file_name
+cat filename.txt | more
+
+ls -a
+ls -l
+ls -r
+ls -R
+ls ../
+ls ~
+ls -la
+ls -ltr
+ls -lhS
+ls -ld.*
+ls -ld.?*
+man ls
+man -a chmod
+
+sudo apt-get install gpm
+sudo /etc/init.d/gpm stop
+sudo /etc/init.d/gpm start
+file file_name
+diff file1 file2
+passwd
+cp file1 file2
+cp -R dir1 dir2
+mv old_name new_name
+locate name
+ps -ef
+zip archive.zip file1 file2
+unzip archive.zip
+tar -cvf archive.tar file1 file2
+tar -czvf archive.tar.gz file1 file2
+tar -xvf archive.tar
+find /path -type f -name "file_name"
+kill PID
+watch command
+history
+alias m='mkdir'
+unalias m
+cal
+echo $VARIABLE
+env
+unset VAR
+pidof process_name
+free
+grep pattern file
+gzip file
+gunzip file.gz
+which ls
+wget URL
+sort file
+wc file
+tee output.txt
+```[cite: 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200]
+
+### 5. `lecture6_navigation_packages.sh`
+```bash
+# Lecture 6: Navigating Directories & Essential Commands
+cd
+cd ../kdu
+tree
+tree ../
+ln -s t.txt my_t.txt
+ls -li
+cat my_t.txt
+ln -s /home/khadak/kdu/kdu9/t.txt /home/khadak/kdu/my_tt.txt
+unlink my_t.txt
+
+top
+htop
+uname
+time command
+sudo apt install nmap
+sudo apt remove nmap
+sudo apt upgrade
+sudo apt update
+dpkg -l
+dpkg -l | grep apache2
+dpkg -L package_name
+dpkg -S /etc/host.conf
+
+find /home/khadak -name "abc.txt"
+find /home/khadak -iname "hello.txt"
+find /var/www/ -type d -name "admin*"
+locate
+less filename
+head filename
+tail filename
+uptime
+hostname
+gzip file
+cp -r
+mv old_name new_name
+tar -cvf backup.tar file_1.html file2.css file_3.txt images/
+tar -czvf backup.tar.gz file_1.html file2.css file_3.txt images/
+tar -xvf archive_file.tar
+gunzip
+rm
+grep
+which ls
+ps
+whoami
+pgrep
+file -k file_name
+diff
+systemctl
+watch command
+```[cite: 85, 86, 98, 99, 100, 101, 102, 103, 104, 105, 107, 108, 109]
+
+### 6. `lecture8_permissions.sh`
+```bash
+# Lecture 8: File Modes and Permissions
+id
+ls -l
+file /etc/shadow
+less /etc/shadow
+cat /etc/passwd
+groups
+cat /etc/group
+
+chmod 755 file
+chmod 700 k.txt
+chmod g+r file
+chmod o+r file
+chmod go+r file
+chmod u+x k.txt
+chmod u-x k.txt
+chmod +x file
+chmod o-rw file
+chmod go=rw file
+chmod u+x,go=rw file
+chown kdu1 k.txt
+chgrp kdu_linux k.txt
+```[cite: 319, 321, 322, 333, 335, 340, 341, 343, 344, 345, 346, 347]
+
+### 7. `lecture9_vim_notes.txt`
+```text
+# Lecture 9: Text Editor (Vim) Commands & Keys
+vim
+vim filename
+vim existing-filename
+cat filename
+
+# Keys & modes:
+# i       -> insert mode
+# a / A   -> append after cursor / end of line
+# Esc     -> normal / command mode
+# o / O   -> open new line below / above
+# dd / D  -> delete line / delete to end of line
+# dw      -> delete word
+# cw      -> change word
+# x / X   -> delete char at / before cursor
+# r       -> replace char
+# u / U   -> undo last change / undo line changes
+# p / P   -> paste after / before cursor
+# yy / Y  -> yank (copy) entire line
+
+# Command mode save/quit:
+# :w
+# :w /home/khadak/xyz_vim
+# :wq
+# Shift + ZZ
+# :q!
+```[cite: 305, 308, 310, 311, 312, 313]
+
+<ElicitationsGroup message="Once you paste these into GitHub, what would you like next?">
+  <Elicitation label="Clone into Ubuntu" query="I pasted the files into GitHub—give me the exact commands to clone them into Ubuntu."/>
+  <Elicitation label="Run or practice a file" query="How do I practice running the commands from one of these files inside Ubuntu?"/>
+</ElicitationsGroup>
